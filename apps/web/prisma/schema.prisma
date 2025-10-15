@@ -54,6 +54,8 @@ model Accounts {
   sessions                Session[]
   updates                 Updates[] @relation("updates")
   slackUpdates            Updates[] @relation("slackUpdates")
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
 }
 
 model Updates {
@@ -124,4 +126,17 @@ model Club {
   banner       String       @default("https://wallpapercave.com/wp/wp10026724.jpg")
   members      ClubMember[]
   updates      ClubUpdate[]
+}
+
+model DayWiseStreaks { 
+  id               String     @id @default(autoincrement())
+  days             Int
+  accountsID       String?
+  streakCount      Int
+  updatedAt        DateTime @updatedAt
+
+  Accounts         Accounts? @relation("updates", fields: [accountsID], references: [id])
+  Updates          Updates? @relation("updates", fields: [postID], references : [id])
+
+  @@unique([accountsID, days])
 }

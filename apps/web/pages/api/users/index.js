@@ -4,10 +4,11 @@ import { transformProfile } from './[username]/index'
 export const getRawUsers = async (
   where = undefined,
   include = undefined,
-  take = undefined
+  take = undefined,
+  select = undefined
 ) => {
   try {
-    const users = await prisma.accounts.findMany({ where, include, take })
+    const users = await prisma.accounts.findMany({ where, include, take, select })
     return users;
   } catch (err) {
     throw Error(err)
